@@ -13,3 +13,6 @@ data/audio/spike/
 
 # Local editor/agent config
 .claude/
+
+# Calls uploaded through the app (removed by Reset demo data)
+data/audio/uploads/

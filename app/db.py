@@ -16,7 +16,9 @@ CREATE TABLE IF NOT EXISTS customers (
 CREATE TABLE IF NOT EXISTS calls (
     call_id TEXT PRIMARY KEY,
     customer_id TEXT REFERENCES customers(customer_id),
-    started_at TEXT, duration REAL, audio_file TEXT
+    started_at TEXT, duration REAL, audio_file TEXT,
+    source TEXT NOT NULL DEFAULT 'seed',    -- seed | upload
+    speakers TEXT NOT NULL DEFAULT 'channel' -- channel (stereo) | diarised (mono, estimated)
 );
 CREATE TABLE IF NOT EXISTS items (
     item_id TEXT PRIMARY KEY,
@@ -28,7 +30,8 @@ CREATE TABLE IF NOT EXISTS items (
     text_roman TEXT,       -- Roman (Tanglish) view
     text_en TEXT,          -- English view
     call_id TEXT,
-    start_s REAL, end_s REAL
+    start_s REAL, end_s REAL,
+    source TEXT NOT NULL DEFAULT 'seed'   -- seed | upload
 );
 CREATE INDEX IF NOT EXISTS items_customer ON items(customer_id, ts);
 """
@@ -53,9 +56,53 @@ def reset() -> None:
         con.executescript(SCHEMA)
 
 
-def all_items() -> list[dict]:
+def ensure_schema() -> None:
+    """Create tables if missing and add columns introduced after the first release."""
     with connect() as con:
-        return [dict(r) for r in con.execute("SELECT * FROM items ORDER BY customer_id, ts")]
+        con.executescript(SCHEMA)
+        added = [
+            ("items", "source", "TEXT NOT NULL DEFAULT 'seed'"),
+            ("calls", "source", "TEXT NOT NULL DEFAULT 'seed'"),
+            ("calls", "speakers", "TEXT NOT NULL DEFAULT 'channel'"),
+        ]
+        for table, column, decl in added:
+            cols = {r["name"] for r in con.execute(f"PRAGMA table_info({table})")}
+            if column not in cols:
+                con.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
+
+
+def all_items(source: str | None = None) -> list[dict]:
+    with connect() as con:
+        if source:
+            rows = con.execute("SELECT * FROM items WHERE source=? ORDER BY customer_id, ts", (source,))
+        else:
+            rows = con.execute("SELECT * FROM items ORDER BY customer_id, ts")
+        return [dict(r) for r in rows]
+
+
+def upload_count() -> int:
+    with connect() as con:
+        return con.execute("SELECT COUNT(*) FROM items WHERE source='upload'").fetchone()[0]
+
+
+def next_id(prefix: str, table: str, column: str, exclude: set[str] | frozenset = frozenset()) -> str:
+    """Next free id of the form <prefix><n>, e.g. C01-up3, skipping ids in `exclude`."""
+    with connect() as con:
+        taken = {r[0] for r in con.execute(f"SELECT {column} FROM {table} WHERE {column} LIKE ?", (prefix + "%",))}
+    taken |= set(exclude)
+    n = 1
+    while f"{prefix}{n}" in taken:
+        n += 1
+    return f"{prefix}{n}"
+
+
+def delete_uploads() -> list[str]:
+    """Remove everything added through the app. Returns uploaded audio paths (relative to AUDIO_DIR)."""
+    with connect() as con:
+        files = [r[0] for r in con.execute("SELECT audio_file FROM calls WHERE source='upload'")]
+        con.execute("DELETE FROM items WHERE source='upload'")
+        con.execute("DELETE FROM calls WHERE source='upload'")
+    return files
 
 
 def customers() -> list[dict]:

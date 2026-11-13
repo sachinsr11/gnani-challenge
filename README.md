@@ -11,6 +11,7 @@ At a health-insurance claims desk in Tamil Nadu, customers **speak Tamil on call
 3. A **spelling-tolerant Tanglish matcher** lets one query, such as `cashless approval inum varala`, find the matching call line, SMS and WhatsApp message, however each one spells it.
 4. The supervisor sees **one timeline per customer**. Clicking a call line plays the recording **from that exact second**.
 5. **Gnani Timbre v3.0** reads a short **Tamil case summary** aloud.
+6. **New calls and messages can be added in the app.** Upload a recording and Gnani Prisma transcribes it live (about 20–40 s); add an SMS or WhatsApp message and it's searchable at once.
 
 All data is **synthetic**: a fictional insurer (*Nilgiri Health Insurance*), invented customers, `+91-90000-xxxxx` phone numbers, and calls voiced by Timbre. There are no real calls, phone numbers or ID numbers.
 
@@ -20,7 +21,7 @@ All data is **synthetic**: a fictional insurer (*Nilgiri Health Insurance*), inv
 
 | Model | API | What Thedu uses it for |
 | --- | --- | --- |
-| **Prisma v3.0** (STT) | Batch STT, `multi_channel=True`, `format="codemix"`, `language_code="ta-IN,en-IN"` | Transcribing stereo call recordings. Speaker comes from the channel, timestamps come per segment, and English insurance terms stay in Latin script |
+| **Prisma v3.0** (STT) | Batch STT, `format="codemix"`, `language_code="ta-IN,en-IN"`; `multi_channel=True` for stereo, `speakers=2` for mono | Transcribing call recordings, both the seed calls and **calls uploaded live in the app**. Speaker comes from the channel (stereo) or Prisma's diarisation (mono), timestamps come per segment, and English insurance terms stay in Latin script |
 | **Prisma v3.0 / v2.5** (STT) | REST and WebSocket streaming | Compared in the [STT spike](docs/stt-findings.md) |
 | **Timbre v3.0** (TTS) | REST `/api/v1/tts/inference` | Voicing the synthetic calls (agent: Kalpana; customers: 8 different voices, 8 kHz, light line noise) and reading the Tamil case summary |
 
@@ -108,6 +109,28 @@ Recognition errors we saw are listed in that file. For example, *nethu* ("yester
 - **Speech recognition errors carry through.** A misheard word (*nethu* → *niruthu*) can't be found by its real spelling.
 - **The test set itself has limits.** Queries and gold labels were drafted by an LLM and the set is small, so treat the numbers as indicative. Every failing query is listed in the report.
 
+## Add your own calls and messages
+
+On any customer's page, the **Add to this timeline** card has two options:
+
+- **Upload a call.** WAV, MP3, OGG or FLAC, up to 10 MB and 15 minutes.
+  - **Stereo** files are read as agent on the left channel, customer on the right.
+  - **Mono** files go through Prisma's speaker separation. The first speaker heard is labelled the agent, and the call is marked "speaker labels estimated".
+  - Gnani Prisma v3.0 transcribes it in the background while the page shows progress. The lines then appear in the timeline with timestamps, Roman and English views, and play-from-second.
+  - Murugan Selvaraj's page offers a **sample call** (`static/samples/sample-call-C01.wav`, made by `scripts/make_sample_call.py`), so no recording of your own is needed.
+- **Add a message.** SMS or WhatsApp, from the customer or the desk. It's searchable as soon as it's added.
+
+Added items carry an "Added" or "Uploaded" label. They're stored apart from the seed data (`source='upload'`), so **the evaluation never includes them**. **Reset demo data** in the footer removes them all. Use made-up calls only: recordings are sent to Gnani for transcription.
+
+API, for reference:
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /api/customers/{id}/calls` | Multipart `file` (+ optional `started_at`). Returns a job; Prisma runs in the background |
+| `GET /api/jobs/{job_id}` | `queued` → `transcribing` → `translating` → `done` / `error` |
+| `POST /api/customers/{id}/messages` | JSON `{channel: sms\|whatsapp, direction: in\|out, text, ts?}` |
+| `POST /api/demo/reset` | Removes everything added through the app |
+
 ## Run it
 
 You need Python 3.10 or newer. The repo ships with the generated data (`data/thedu.db`, `data/audio/calls/`), so **search and playback work without API keys**. The Tamil summary and query expansion need keys.
@@ -130,29 +153,32 @@ Open http://localhost:8765.
 .venv/Scripts/python -m scripts.ingest         # Prisma transcribes, builds data/thedu.db
 .venv/Scripts/python -m eval.make_queries      # draft eval queries (review by hand!)
 .venv/Scripts/python -m eval.run_eval          # -> eval/REPORT.md
-.venv/Scripts/python -m pytest -q              # normaliser tests
+.venv/Scripts/python -m scripts.make_sample_call  # Timbre voices the upload sample call
+.venv/Scripts/python -m pytest -q              # normaliser + upload API tests
 ```
 
 ## Project layout
 
 ```
 app/
-  main.py        FastAPI: /api/search, /api/timeline/{id}, /api/summary/{id}[/audio], static audio
+  main.py        FastAPI: search, timeline, summary, call upload jobs, messages, demo reset
+  ingest_lib.py  Shared ingest steps (Prisma transcription -> timeline rows -> Roman/English -> DB)
   gnani.py       Prisma + Timbre wrappers: serial queue (free tier = 1 in-flight request), retry, disk cache
   normalize.py   Tamil→Tanglish transliteration and phonetic keys
   search.py      Thedu matcher and BM25 baseline
   llm.py         Groq/Gemini helper: translation, query expansion, Tamil summary
   db.py          SQLite schema and queries
-scripts/         stt_spike, gen_data, synth_calls, ingest
+scripts/         stt_spike, gen_data, synth_calls, ingest, make_sample_call
 eval/            make_queries, run_eval, queries.jsonl, REPORT.md
 docs/            STT findings
-static/          single-page UI
-tests/           normaliser tests
+static/          web UI: index.html, app.js (landing, search, customer pages), app.css, samples/
+tests/           normaliser and upload API tests
 ```
 
 ## Limitations and next steps
 
 - **Synthetic audio is cleaner than real calls**, even with 8 kHz audio and added noise. The next step is testing on Gnani's denoise option with harder noise.
-- **Stereo recording is assumed.** For mono recordings, Prisma's diarisation (`speakers=2`) gave the same turns in our spike, but we haven't evaluated it at scale.
+- **Mono uploads rely on Prisma's diarisation and a first-speaker-is-the-agent rule.** It gave the right turns in our spike, but we haven't evaluated it at scale; the UI marks these calls "speaker labels estimated".
+- **Upload jobs live in memory.** A server restart forgets in-progress jobs (finished calls are already in the database). A production version would use a job queue.
 - **The English view and query expansion depend on an external LLM.** Gnani's Evon v3.3 would be a natural replacement once it's hosted.
 - **The eval needs a larger, hand-labelled query set**, including queries written by native Tanglish typists.

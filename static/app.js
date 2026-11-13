@@ -361,6 +361,8 @@ async function renderCustomer(cid, focus, autoplay) {
       <div id="sumBox"></div>
     </div>
 
+    ${addCardHtml(cid)}
+
     <div class="card tl-card" style="margin-top:16px">
       <div class="tl-head"><h3>Everything, in order</h3>${viewSeg()}</div>
       <div id="timeline">${timelineHtml(d, matched, focus)}</div>
@@ -371,9 +373,10 @@ async function renderCustomer(cid, focus, autoplay) {
   if (state.summaries[cid]) showSummary(cid, false);
   wireAudio();
   app._timeline = { d, matched, focus };
+  wireAddCard(cid);
 
   if (focus) {
-    const el = document.getElementById(`it-${focus}`);
+    const el = document.getElementById(focus.startsWith("call-") ? focus : `it-${focus}`);
     if (el) {
       setTimeout(() => {
         const y = el.getBoundingClientRect().top + scrollY - innerHeight / 3;
@@ -396,8 +399,8 @@ function timelineHtml(d, matched, focus) {
         close();
         const call = calls[it.call_id];
         open = it.call_id;
-        html += `<div class="call"><div class="call-head">
-          <div class="call-title">${badge("call_line")}<span>${fmtTime(call.started_at)}</span><span class="t">· ${fmtSec(call.duration)}</span></div>
+        html += `<div class="call" id="call-${it.call_id}"><div class="call-head">
+          <div class="call-title">${badge("call_line")}<span>${fmtTime(call.started_at)}</span><span class="t">· ${fmtSec(call.duration)}</span>${call.source === "upload" ? `<span class="added">Uploaded${call.speakers === "diarised" ? " · speaker labels estimated" : ""}</span>` : ""}</div>
           <audio id="audio-${it.call_id}" data-call="${it.call_id}" src="/audio/${call.audio_file}" controls preload="metadata"></audio>
         </div><div class="call-lines">`;
       }
@@ -411,7 +414,7 @@ function timelineHtml(d, matched, focus) {
       const out = it.speaker === "out";
       html += `<div class="msg ${out ? "out" : "in"}" id="it-${it.item_id}">
         <div class="bubble ${focus === it.item_id ? "focus" : ""}">
-          <div class="bubble-top">${badge(it.kind)}<span>${who(it)}</span><span class="t">${fmtTime(it.ts)}</span></div>
+          <div class="bubble-top">${badge(it.kind)}<span>${who(it)}</span>${it.source === "upload" ? `<span class="added">Added</span>` : ""}<span class="t">${fmtTime(it.ts)}</span></div>
           <div class="bubble-text ta">${highlight(textOf(it), matched)}</div>
           ${state.view !== "en" ? `<div class="bubble-en">${esc(it.text_en)}</div>` : ""}
         </div></div>`;
@@ -465,6 +468,187 @@ async function playSummary(cid) {
     if ($("#sumBtn")) { $("#sumBtn").disabled = false; $("#sumBtn").innerHTML = `${ICON.speaker}<span>Listen</span>`; }
   }
 }
+
+// ------------------------------------------------------------------ adding data live
+const SAMPLE_CALL = { customer: "C01", url: "/static/samples/sample-call-C01.wav", name: "sample-call-C01.wav" };
+const STEPS = [["upload", "Uploading"], ["transcribing", "Transcribing with Gnani Prisma v3.0 (usually 20–40 s)"], ["translating", "Adding Roman and English views"], ["done", "Added to the timeline"]];
+
+const nowLocal = () => { const d = new Date(); d.setSeconds(0, 0); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16); };
+
+function addCardHtml(cid) {
+  const sample = cid === SAMPLE_CALL.customer
+    ? `<button type="button" class="linkbtn" id="useSample">Use the sample call</button> (a 39-second follow-up voiced by Gnani Timbre)`
+    : `No recording to hand? <a class="linkbtn" href="#/customer/${SAMPLE_CALL.customer}">Murugan Selvaraj's page</a> has a sample call.`;
+  return `
+  <div class="card add" style="margin-top:16px">
+    <div class="add-row">
+      <div class="grow"><h3>Add to this timeline</h3><p>New calls and messages are searchable as soon as they're added.</p></div>
+      <div class="seg" role="tablist">
+        <button data-add="call">Upload a call</button>
+        <button data-add="msg">Add a message</button>
+      </div>
+    </div>
+    <div class="add-panel" id="addCall" hidden>
+      <label class="drop" id="drop">
+        <input type="file" id="callFile" accept=".wav,.mp3,.ogg,.flac,audio/*">
+        <b id="dropText">Choose a recording</b>
+        <span class="muted">WAV, MP3, OGG or FLAC · up to 10 MB and 15 minutes · stereo (agent left, customer right) or mono</span>
+      </label>
+      <div class="add-fields">
+        <label class="field">Call started<input type="datetime-local" id="callWhen" value="${nowLocal()}"></label>
+        <button class="btn btn-primary btn-sm" id="callGo" disabled>Transcribe and add</button>
+      </div>
+      <p class="hint">${sample}<br>Use made-up calls only. Recordings are sent to Gnani for transcription.</p>
+      <ol class="steps" id="callSteps" hidden></ol>
+      <div class="notice warn" id="callErr" hidden></div>
+    </div>
+    <div class="add-panel" id="addMsg" hidden>
+      <div class="add-fields">
+        <label class="field">Channel<select id="msgChannel"><option value="whatsapp">WhatsApp</option><option value="sms">SMS</option></select></label>
+        <label class="field">From<select id="msgDir"><option value="in">Customer</option><option value="out">Desk</option></select></label>
+        <label class="field">Sent<input type="datetime-local" id="msgWhen" value="${nowLocal()}"></label>
+      </div>
+      <label class="field" style="margin-top:12px">Message<textarea id="msgText" rows="3" maxlength="1000" class="ta" placeholder="Final bill innum varala, sikram anupunga"></textarea></label>
+      <div class="add-fields" style="margin-top:12px"><button class="btn btn-primary btn-sm" id="msgGo">Add message</button><span class="muted" id="msgStatus" style="font-size:13px"></span></div>
+      <div class="notice warn" id="msgErr" hidden></div>
+    </div>
+  </div>`;
+}
+
+function wireAddCard(cid) {
+  const card = $(".add");
+  if (!card) return;
+  let file = null;
+  $$("[data-add]", card).forEach(b => b.addEventListener("click", () => {
+    const which = b.dataset.add, open = !b.classList.contains("on");
+    $$("[data-add]", card).forEach(x => x.classList.toggle("on", open && x === b));
+    $("#addCall").hidden = !(open && which === "call");
+    $("#addMsg").hidden = !(open && which === "msg");
+  }));
+  const pick = f => {
+    file = f || null;
+    $("#dropText").textContent = file ? `${file.name} · ${(file.size / 1048576).toFixed(1)} MB` : "Choose a recording";
+    $("#callGo").disabled = !file;
+    $("#callErr").hidden = true;
+  };
+  $("#callFile").addEventListener("change", e => pick(e.target.files[0]));
+  const drop = $("#drop");
+  ["dragover", "dragenter"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, () => drop.classList.remove("over")));
+  drop.addEventListener("drop", e => { e.preventDefault(); pick(e.dataTransfer.files[0]); });
+  $("#useSample")?.addEventListener("click", async () => {
+    try {
+      const blob = await (await fetch(SAMPLE_CALL.url)).blob();
+      pick(new File([blob], SAMPLE_CALL.name, { type: "audio/wav" }));
+    } catch (e) { showErr("#callErr", `Couldn't load the sample call: ${e.message}`); }
+  });
+  $("#callGo").addEventListener("click", () => file && uploadCall(cid, file));
+  $("#msgGo").addEventListener("click", () => addMessage(cid));
+}
+
+function showErr(sel, msg) { const el = $(sel); if (el) { el.textContent = msg; el.hidden = false; } }
+
+async function errorText(r) {
+  try {
+    const j = await r.json();
+    if (typeof j.detail === "string") return j.detail;
+    if (Array.isArray(j.detail)) return j.detail.map(d => d.msg).join("; ");
+  } catch { /* not JSON */ }
+  return `Request failed (${r.status}).`;
+}
+
+function renderSteps(current, failed = false) {
+  const el = $("#callSteps");
+  if (!el) return;
+  const idx = STEPS.findIndex(([k]) => k === current);
+  el.hidden = false;
+  el.innerHTML = STEPS.map(([k, label], i) => {
+    const cls = i < idx || current === "done" ? "done" : i === idx ? (failed ? "fail" : "now") : "";
+    const mark = cls === "done" ? ICON.check : cls === "fail" ? "!" : String(i + 1);
+    return `<li class="${cls}"><span class="mk">${mark}</span>${label}</li>`;
+  }).join("");
+}
+
+function invalidate(cid) {
+  state.searches = {};
+  state.customers = null;
+  delete state.summaries[cid];
+}
+
+async function uploadCall(cid, file) {
+  $("#callGo").disabled = true;
+  $("#callErr").hidden = true;
+  renderSteps("upload");
+  const fd = new FormData();
+  fd.append("file", file);
+  if ($("#callWhen").value) fd.append("started_at", $("#callWhen").value);
+  let job;
+  try {
+    const r = await fetch(`/api/customers/${encodeURIComponent(cid)}/calls`, { method: "POST", body: fd });
+    if (!r.ok) throw new Error(await errorText(r));
+    job = await r.json();
+  } catch (e) {
+    renderSteps("upload", true); showErr("#callErr", e.message); $("#callGo").disabled = false; return;
+  }
+  // Poll our own job endpoint until Prisma finishes.
+  while (true) {
+    renderSteps(job.status === "queued" ? "transcribing" : job.status, job.status === "error");
+    if (job.status === "done" || job.status === "error") break;
+    await new Promise(res => setTimeout(res, 1500));
+    try { job = await api(`/api/jobs/${job.job_id}`); } catch (e) { showErr("#callErr", e.message); return; }
+    if (!$("#callSteps")) return; // user left the page; the job carries on server side
+  }
+  if (job.status === "error") { showErr("#callErr", `Transcription failed: ${job.error}`); $("#callGo").disabled = false; return; }
+  invalidate(cid);
+  refreshDemo();
+  if (location.hash.split("?")[0] === `#/customer/${cid}`) renderCustomer(cid, `call-${job.call_id}`, false);
+}
+
+async function addMessage(cid) {
+  const text = $("#msgText").value.trim();
+  if (!text) { showErr("#msgErr", "Type a message first."); return; }
+  $("#msgErr").hidden = true;
+  $("#msgGo").disabled = true;
+  $("#msgStatus").textContent = "Adding…";
+  try {
+    const r = await fetch(`/api/customers/${encodeURIComponent(cid)}/messages`, {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ channel: $("#msgChannel").value, direction: $("#msgDir").value, text, ts: $("#msgWhen").value || null }),
+    });
+    if (!r.ok) throw new Error(await errorText(r));
+    const row = await r.json();
+    invalidate(cid);
+    refreshDemo();
+    renderCustomer(cid, row.item_id, false);
+  } catch (e) {
+    showErr("#msgErr", e.message);
+    if ($("#msgGo")) { $("#msgGo").disabled = false; $("#msgStatus").textContent = ""; }
+  }
+}
+
+// Footer link to remove everything added through the app (asks once before deleting).
+async function refreshDemo() {
+  const btn = $("#resetBtn");
+  try { const d = await api("/api/demo"); btn.hidden = !d.uploads; btn.dataset.n = d.uploads; } catch { btn.hidden = true; }
+}
+$("#resetBtn").addEventListener("click", async () => {
+  const btn = $("#resetBtn");
+  if (!btn.dataset.armed) {
+    btn.dataset.armed = "1";
+    btn.textContent = `Remove the ${btn.dataset.n} added item(s)? Click again to confirm`;
+    setTimeout(() => { delete btn.dataset.armed; btn.textContent = "Reset demo data"; }, 5000);
+    return;
+  }
+  delete btn.dataset.armed;
+  try {
+    const r = await fetch("/api/demo/reset", { method: "POST" });
+    if (!r.ok) throw new Error(await errorText(r));
+    state.searches = {}; state.customers = null; state.summaries = {}; state.last = null;
+    btn.textContent = "Reset demo data";
+    refreshDemo();
+    route();
+  } catch (e) { btn.textContent = e.message; }
+});
 
 // ------------------------------------------------------------------ events & router
 document.addEventListener("click", e => {
@@ -523,3 +707,4 @@ function route() {
 }
 addEventListener("hashchange", route);
 route();
+refreshDemo();

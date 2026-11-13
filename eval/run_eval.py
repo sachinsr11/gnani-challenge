@@ -46,7 +46,7 @@ def mean(xs: list[float]) -> float:
 
 def main() -> None:
     queries = [json.loads(x) for x in (HERE / "queries.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
-    items = db.all_items()
+    items = db.all_items(source="seed")  # uploads added through the app never change the eval
     by_id = {i["item_id"]: i for i in items}
     kw, th = KeywordSearch(items), TheduSearch(items)
     expansions = [llm.expand_query(q["query"]) for q in queries]
