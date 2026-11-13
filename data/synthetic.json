@@ -1,0 +1,805 @@
+{
+  "insurer": "Nilgiri Health Insurance",
+  "customers": [
+    {
+      "customer_id": "C01",
+      "name": "Murugan Selvaraj",
+      "phone": "+91-90000-10123",
+      "policy": "NHI-230911",
+      "claim_id": "CL-4537",
+      "hospital": "Sankar Hospital, Kumbakonam",
+      "issue": "Cashless pre‑authorisation is pending while the patient is admitted, and the hospital is waiting for approval.",
+      "calls": [
+        {
+          "call_id": "C01-call1",
+          "date": "2026-11-03 10:15",
+          "turns": [
+            {
+              "speaker": "agent",
+              "text": "Nilgiri Health Insurance-ila irundhu vanakkam, naan Ravi. Ungal cashless pre-authorisation status pathi ketkalaama?"
+            },
+            {
+              "speaker": "customer",
+              "text": "Sir, naan Kumbakonam Sankar Hospital-ladhu admit aayitten, aana approvel innum varala."
+            },
+            {
+              "speaker": "agent",
+              "text": "Appo, claim id CL-4537-kku request submit panirukken, aana hospital side la pending status irukku."
+            },
+            {
+              "speaker": "customer",
+              "text": "Aama, hospital staff kitta solli irukanga, cashless request pending nu. Inum enna panrathu?"
+            },
+            {
+              "speaker": "agent",
+              "text": "Naan immediate supervisor kitta forward panren, approve aagum na, cashless facility activate aagum."
+            },
+            {
+              "speaker": "customer",
+              "text": "Ok, please do quickly, patient condition serious."
+            },
+            {
+              "speaker": "agent",
+              "text": "Sure, approve aagum within next 2 hours, please hospital la pending document kudukka."
+            },
+            {
+              "speaker": "customer",
+              "text": "Sari, naan doctor kitta inform panren. Thanks."
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "msg_id": "C01-m1",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-02 09:00",
+          "text": "என் cashless request இன்னும் வரவில்லை, என்ன செய்யலாம்?"
+        },
+        {
+          "msg_id": "C01-m2",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-02 09:05",
+          "text": "We have received your request. Checking status now."
+        },
+        {
+          "msg_id": "C01-m3",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-03 09:45",
+          "text": "Sir, hospital la doctor solla, approval varala yet, please check."
+        },
+        {
+          "msg_id": "C01-m4",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-03 09:50",
+          "text": "Nilgiri Health Insurance-ila irundhu, claim CL-4537-kku pending approval. We will update soon."
+        },
+        {
+          "msg_id": "C01-m5",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-04 14:20",
+          "text": "Innum approve aagala, patient condition worsen aaguthu, pls speed up."
+        },
+        {
+          "msg_id": "C01-m6",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-04 14:30",
+          "text": "Your request has been escalated. Approval expected within 2 hrs."
+        },
+        {
+          "msg_id": "C01-m7",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-04 16:00",
+          "text": "Thanks, waiting for confirmation. Tq."
+        },
+        {
+          "msg_id": "C01-m8",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-04 16:10",
+          "text": "Approval granted. Cashless facility now active at Sankar Hospital."
+        }
+      ],
+      "scenario": "cashless pre-authorisation pending while patient is admitted; hospital waiting for approval"
+    },
+    {
+      "customer_id": "C02",
+      "name": "Meenakshi Sundaram",
+      "phone": "+91-90000-10246",
+      "policy": "NHI-231822",
+      "claim_id": "CL-4574",
+      "hospital": "Kumaraswamy Hospital, Salem",
+      "issue": "Reimbursement claim is stuck due to missing discharge summary and original bills.",
+      "calls": [
+        {
+          "call_id": "C02-call1",
+          "date": "2026-11-03 10:15",
+          "turns": [
+            {
+              "speaker": "agent",
+              "text": "Nilgiri Health Insurance-oda vanakkam, naan agent Ravi. Ungal claim CL-4574 pathi pesaporom."
+            },
+            {
+              "speaker": "customer",
+              "text": "Vanakkam, naan Meenakshi. Discharge summary illa, original bills kooda illa."
+            },
+            {
+              "speaker": "agent",
+              "text": "Sari, adhukku missing documents submit panna mudiyuma?"
+            },
+            {
+              "speaker": "customer",
+              "text": "Aama, ana enna panna? Hospital kitta edhavadhu proof kudukalam?"
+            },
+            {
+              "speaker": "agent",
+              "text": "Hospital-oda medical officer kitta contact panni, summary and bills issue solraanga. Aana, PDF format-la upload panna vendiyathu."
+            },
+            {
+              "speaker": "customer",
+              "text": "Ok, naan try panren. Inum time edukkum?"
+            },
+            {
+              "speaker": "agent",
+              "text": "Usually 48 hours la process aagum, aana documents varala na claim stuck aagum."
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "msg_id": "C02-m1",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-02 09:30",
+          "text": "என் claim-ல் discharge summary மற்றும் original bills இல்லை, என்ன செய்யலாம்?"
+        },
+        {
+          "msg_id": "C02-m2",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-02 10:00",
+          "text": "We have noted your missing documents for claim CL-4574."
+        },
+        {
+          "msg_id": "C02-m3",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-04 14:20",
+          "text": "Sir, Kumaraswamy Hospital la discharge summary varala yet, bills panra process enna?"
+        },
+        {
+          "msg_id": "C02-m4",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-04 15:00",
+          "text": "Portal-la summary and bills upload pannunga."
+        },
+        {
+          "msg_id": "C02-m5",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-05 09:45",
+          "text": "I will send pdf soon from Kumaraswamy, innoru day la."
+        },
+        {
+          "msg_id": "C02-m6",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-05 10:10",
+          "text": "Your documents received, claim processing will resume."
+        },
+        {
+          "msg_id": "C02-m7",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-06 11:30",
+          "text": "Any update? claim still pending, pls check."
+        },
+        {
+          "msg_id": "C02-m8",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-06 12:00",
+          "text": "Claim now review la irukku, 2026-11-08 varai expect pannunga."
+        }
+      ],
+      "scenario": "reimbursement claim stuck because discharge summary and original bills are missing"
+    },
+    {
+      "customer_id": "C03",
+      "name": "Senthil Kumar",
+      "phone": "+91-90000-10369",
+      "policy": "NHI-232733",
+      "claim_id": "CL-4611",
+      "hospital": "Kodaikanal General Hospital",
+      "issue": "The claim was partially rejected due to exceeding the room rent cap, and the customer is upset about the deduction.",
+      "calls": [
+        {
+          "call_id": "C03-call1",
+          "date": "2026-11-03 10:15",
+          "turns": [
+            {
+              "speaker": "agent",
+              "text": "Nilgiri Health Insurance, Vanakkam Sir, naan Ravi, unga claim status solren."
+            },
+            {
+              "speaker": "customer",
+              "text": "Vanakkam, naan Senthil. En claim CL-4611 pathi solunga, room rent deduct aayirukku."
+            },
+            {
+              "speaker": "agent",
+              "text": "Sir, claim la room rent cap exceed aayathala partial reject aayirukku, deduction amount Rs. 4,500."
+            },
+            {
+              "speaker": "customer",
+              "text": "Aiyo! Ippadi deduct pannita, naan 10,000 room rent pay panniten, why only 5,500 approve panrathu?"
+            },
+            {
+              "speaker": "agent",
+              "text": "Policy la room rent limit Rs. 5,000 per day irukku, adhukku mela amount cover aagala."
+            },
+            {
+              "speaker": "customer",
+              "text": "But hospital bill la 12,000 a irukku, adhula enna part deduct panrathu?"
+            },
+            {
+              "speaker": "agent",
+              "text": "Adhula 5,000 per day limit apply aagum, remaining amount claim la varala, we will send detailed breakdown."
+            }
+          ]
+        },
+        {
+          "call_id": "C03-call2",
+          "date": "2026-11-07 14:40",
+          "turns": [
+            {
+              "speaker": "agent",
+              "text": "Nilgiri Health Insurance, Vanakkam Sir, follow-up call panren."
+            },
+            {
+              "speaker": "customer",
+              "text": "Vanakkam, still angry ah, deduction amount clear illa."
+            },
+            {
+              "speaker": "agent",
+              "text": "Sir, deduction details email la send panren, adhula cap rules explain panirukken."
+            },
+            {
+              "speaker": "customer",
+              "text": "Email varala, please send quick ah."
+            },
+            {
+              "speaker": "agent",
+              "text": "Ok, I will resend right now, also call supervisor if you want."
+            },
+            {
+              "speaker": "customer",
+              "text": "Supervisor kitta pesanum, inum clarification venum."
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "msg_id": "C03-m1",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-02 09:00",
+          "text": "Sir, claim CL-4611 la room rent deduct aayirukku, why?"
+        },
+        {
+          "msg_id": "C03-m2",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-04 08:45",
+          "text": "Innum approvel varala, please check pannunga."
+        },
+        {
+          "msg_id": "C03-m3",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-04 09:00",
+          "text": "Your claim details have been reviewed. Partial rejection due to room rent cap."
+        },
+        {
+          "msg_id": "C03-m4",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-05 11:20",
+          "text": "Sir, hospital bill 12k, cap 5k, enakku 7k missing, pls fix."
+        },
+        {
+          "msg_id": "C03-m5",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-05 11:25",
+          "text": "We have resent the breakdown email. Check your inbox."
+        },
+        {
+          "msg_id": "C03-m6",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-08 10:10",
+          "text": "என்னுடைய பில் முழுமையாக பார்க்கவும், இந்த டிடக்ஷன் சரியில்லை."
+        }
+      ],
+      "scenario": "claim partially rejected due to room rent cap; customer angry about deduction amount"
+    },
+    {
+      "customer_id": "C04",
+      "name": "Priya Ramalingam",
+      "phone": "+91-90000-10492",
+      "policy": "NHI-233644",
+      "claim_id": "CL-4648",
+      "hospital": "Kumaraswamy Hospital, Kumbakonam",
+      "issue": "Customer requests cashless enhancement due to increased surgery cost beyond initial approval.",
+      "calls": [
+        {
+          "call_id": "C04-call1",
+          "date": "2026-11-04 10:15",
+          "turns": [
+            {
+              "speaker": "agent",
+              "text": "Nilgiri Health Insurance-oda vanakkam, naan Ramesh, neenga eppadi help panna mudiyum?"
+            },
+            {
+              "speaker": "customer",
+              "text": "Vanakkam, naan Priya. En surgery cost increase aayiduchu, initial cashless approval la illa, adhukku extra amount request panna vendiyadhu."
+            },
+            {
+              "speaker": "agent",
+              "text": "Sari, claim id CL-4648 pathi details kudukala? Hospital name, updated bill amount, documents ready irukku?"
+            },
+            {
+              "speaker": "customer",
+              "text": "Hospital Kumaraswamy Hospital, Kumbakonam. Updated bill 4.5 lakh, original 3.2 lakh. Documents PDF la ready, ana approval varala yet."
+            },
+            {
+              "speaker": "agent",
+              "text": "Naan check panren. Innum pending approval la irukku, adhukku additional documents venuma? Hospital letter, itemized bill, ana doctor note."
+            },
+            {
+              "speaker": "customer",
+              "text": "Letter um, itemized bill um send panren, doctor note kooda. Enna format la send panrathu? Email illa fax?"
+            },
+            {
+              "speaker": "agent",
+              "text": "WhatsApp la PDF attach panni send panlaam, illa email to documents@nilgiri.com. Naan immediate forward panren supervisor-ku."
+            },
+            {
+              "speaker": "customer",
+              "text": "Ok, naan WhatsApp la attach panren. Please fast process pannunga, surgery date next week."
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "msg_id": "C04-m1",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-02 09:30",
+          "text": "என் சிகிச்சை கட்டணம் அதிகரித்தது, cashless அதிகம் வேண்டுமா?"
+        },
+        {
+          "msg_id": "C04-m2",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-02 09:45",
+          "text": "We have noted your request. Please provide updated bill."
+        },
+        {
+          "msg_id": "C04-m3",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-03 14:10",
+          "text": "Sir, updated bill 4.5L send panren, approvel varala yet."
+        },
+        {
+          "msg_id": "C04-m4",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-03 14:20",
+          "text": "Your documents received. Processing cashless enhancement."
+        },
+        {
+          "msg_id": "C04-m5",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-05 08:55",
+          "text": "Doctor note kooda attach panrathu forget paniten, inum send panren."
+        },
+        {
+          "msg_id": "C04-m6",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-05 09:10",
+          "text": "Supervisor will review shortly, expect update by tomorrow."
+        }
+      ],
+      "scenario": "customer wants cashless enhancement after surgery cost increased beyond initial approval"
+    },
+    {
+      "customer_id": "C05",
+      "name": "Selvam Arumugam",
+      "phone": "+91-90000-10615",
+      "policy": "NHI-234555",
+      "claim_id": "CL-4685",
+      "hospital": "Kumar Hospital, Tirunelveli",
+      "issue": "Claim rejected citing pre-existing disease waiting period; customer disputes the decision.",
+      "calls": [
+        {
+          "call_id": "C05-call1",
+          "date": "2026-11-05 10:15",
+          "turns": [
+            {
+              "speaker": "agent",
+              "text": "Nilgiri Health Insurance-lekku vanakkam, naan Ramesh, claim specialist. Ungal claim CL-4685 pathi pesalam."
+            },
+            {
+              "speaker": "customer",
+              "text": "Vanakkam, naan Selvam. En claim reject aayiduchu, pre-existing disease waiting period nu solranga."
+            },
+            {
+              "speaker": "agent",
+              "text": "Sir, policy NHI-234555 la pre-existing condition waiting period 12 months irukku, adhukku mela claim approve aagala."
+            },
+            {
+              "speaker": "customer",
+              "text": "Aana naan 2025-12-la surgery panniten, adhula konjam problem irundhudhu, waiting period full aagala."
+            },
+            {
+              "speaker": "agent",
+              "text": "Appo, aana claim reject aana reason correct dha. Documents la doctor note la pre-existing disease mention illa."
+            },
+            {
+              "speaker": "customer",
+              "text": "Doctor note la mention panni irukken, aana claim system la reflect aagala, neenga check pannunga."
+            },
+            {
+              "speaker": "agent",
+              "text": "Naan supervisor kitta forward panren, verify pannitu, innum 2 business days la update panren."
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "msg_id": "C05-m1",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-02 09:30",
+          "text": "என் கிளைம் ரிஜெக்ட் ஆனது ஏன்? முன்-நோய் காத்திருப்பு காலம் பற்றி விளக்கம் தேவை."
+        },
+        {
+          "msg_id": "C05-m2",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-02 10:00",
+          "text": "Dear Selvam, your claim CL-4685 has been rejected due to pre-existing disease waiting period as per policy terms."
+        },
+        {
+          "msg_id": "C05-m3",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-03 08:45",
+          "text": "Sir, naan claim approve panna solliten, waiting period full aagala nu nenaikren. Please check."
+        },
+        {
+          "msg_id": "C05-m4",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-03 09:00",
+          "text": "We have noted your concern. Please share doctor’s note mentioning the condition."
+        },
+        {
+          "msg_id": "C05-m5",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-04 14:20",
+          "text": "Doctor note attach panniten, adha check pannunga. Inum approval varala."
+        },
+        {
+          "msg_id": "C05-m6",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-04 15:00",
+          "text": "Your documents are under review. Expect an update by 2026-11-06."
+        }
+      ],
+      "scenario": "claim rejected citing pre-existing disease waiting period; customer disputes it"
+    },
+    {
+      "customer_id": "C06",
+      "name": "Revathi Natarajan",
+      "phone": "+91-90000-10738",
+      "policy": "NHI-235466",
+      "claim_id": "CL-4722",
+      "hospital": "Mettur General Hospital, Mettur",
+      "issue": "The approved claim amount has not been credited to the bank account after 10 days.",
+      "calls": [
+        {
+          "call_id": "C06-call1",
+          "date": "2026-11-04 10:15",
+          "turns": [
+            {
+              "speaker": "agent",
+              "text": "Nilgiri Health Insurance-ala vanakkam, naan Ramesh, neenga eppadi irukeenga?"
+            },
+            {
+              "speaker": "customer",
+              "text": "Vanakkam, naan Revathi, claim CL-4722-ukku amount varala yet, 10 days aachu."
+            },
+            {
+              "speaker": "agent",
+              "text": "Sorry for inconvenience, claim approve aachu, amount Rs. 45,000 bank account-ukku transfer seiyala."
+            },
+            {
+              "speaker": "customer",
+              "text": "Bank statement la illa, innum varala. Please check pannunga."
+            },
+            {
+              "speaker": "agent",
+              "text": "Naan check panren, documents ellam ok dha. Idhula processing time 5-7 working days, aana system glitch irukku."
+            },
+            {
+              "speaker": "customer",
+              "text": "Aana 10 days aachu, urgent a irukku, hospital bill settle panna mudiyala."
+            },
+            {
+              "speaker": "agent",
+              "text": "Naan supervisor-ukku forward panren, 24 hours la update kudukkum. Ungal bank details confirm panalama?"
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "msg_id": "C06-m1",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-05 09:00",
+          "text": "Sir, claim amount varala yet, inum wait panren, pls check."
+        },
+        {
+          "msg_id": "C06-m2",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-05 09:30",
+          "text": "We have escalated your claim CL-4722 to the finance team."
+        },
+        {
+          "msg_id": "C06-m3",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-06 14:10",
+          "text": "அது இன்னும் வரவில்லை, தயவு செய்து விரைவாக பார்க்கவும்."
+        },
+        {
+          "msg_id": "C06-m4",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-06 14:45",
+          "text": "Your claim is under review, we will update soon."
+        },
+        {
+          "msg_id": "C06-m5",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-07 11:20",
+          "text": "Innum amount varala, bank account number correct ah irukku, please confirm."
+        },
+        {
+          "msg_id": "C06-m6",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-07 12:00",
+          "text": "Bank statement screenshot-a send pannunga."
+        },
+        {
+          "msg_id": "C06-m7",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-08 08:45",
+          "text": "Screenshot attach panren, approve pannunga."
+        },
+        {
+          "msg_id": "C06-m8",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-08 09:15",
+          "text": "Amount will be credited by tomorrow end of day."
+        }
+      ],
+      "scenario": "approved claim amount not yet credited to bank account after 10 days"
+    },
+    {
+      "customer_id": "C07",
+      "name": "Karthikeyan Pandian",
+      "phone": "+91-90000-10861",
+      "policy": "NHI-236377",
+      "claim_id": "CL-4759",
+      "hospital": "Sankar Hospital, Kumbakonam",
+      "issue": "The customer is confused about the renewal grace period and worries the claim may not be covered.",
+      "calls": [
+        {
+          "call_id": "C07-call1",
+          "date": "2026-11-03 09:15",
+          "turns": [
+            {
+              "speaker": "agent",
+              "text": "Nilgiri Health Insurance-le welcome, naan agent Ravi. Ungal policy renewal grace period pathi enna doubt?"
+            },
+            {
+              "speaker": "customer",
+              "text": "Sir, ennoda policy NHI-236377 renewal grace period la confusion irukku, claim cover aaguma nu ninaikren."
+            },
+            {
+              "speaker": "agent",
+              "text": "Grace period la 15 days extra irukku, aana claim submit pannina date verify panrom."
+            },
+            {
+              "speaker": "customer",
+              "text": "Aana claim date CL-4759-oda hospital Sankar Hospital, Kumbakonam, 2026-10-28. Ippo cover aaguma?"
+            },
+            {
+              "speaker": "agent",
+              "text": "Yes, grace period la irundhaalum claim cover aagum, but documents full ah submit panunga."
+            },
+            {
+              "speaker": "customer",
+              "text": "Documents already upload panniten, aana approval varala yet."
+            },
+            {
+              "speaker": "agent",
+              "text": "Ok, we will check and update you within 2 working days. Anything else?"
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "msg_id": "C07-m1",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-04 10:45",
+          "text": "என் பॉलிசி ரீநியூல் காலம் முடிஞ்சது போல இருக்குது, க்ளெயிம் ஏற்கப்படுமா?"
+        },
+        {
+          "msg_id": "C07-m2",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-04 11:10",
+          "text": "Dear Karthikeyan, your renewal grace period is extended till 10 Nov. Claim will be covered."
+        },
+        {
+          "msg_id": "C07-m3",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-05 09:05",
+          "text": "Sir, inum approvel varala, documents submit panniten."
+        },
+        {
+          "msg_id": "C07-m4",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-05 09:30",
+          "text": "We have received your documents, processing now. Expect update within 24 hrs."
+        },
+        {
+          "msg_id": "C07-m5",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-06 08:20",
+          "text": "Sikram claim status sollunga pls."
+        },
+        {
+          "msg_id": "C07-m6",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-06 09:00",
+          "text": "Your claim CL-4759 is approved. Amount will be settled soon."
+        }
+      ],
+      "scenario": "policy renewal grace period confusion; customer worried claim will not be covered"
+    },
+    {
+      "customer_id": "C08",
+      "name": "Kowsalya Ramesh",
+      "phone": "+91-90000-10984",
+      "policy": "NHI-237288",
+      "claim_id": "CL-4796",
+      "hospital": "Madhuram Hospital, Tirupur",
+      "issue": "Maternity claim document requirements.",
+      "calls": [
+        {
+          "call_id": "C08-call1",
+          "date": "2026-11-04 10:15",
+          "turns": [
+            {
+              "speaker": "agent",
+              "text": "Nilgiri Health Insurance-oda vanakkam, naan agent Priya, eppadi help pannalam?"
+            },
+            {
+              "speaker": "customer",
+              "text": "Vanakkam, naan Kowsalya, maternity claim-ukku documents enna venum nu kekkaren."
+            },
+            {
+              "speaker": "agent",
+              "text": "Maternity claim-ku, aadhar card copy, pan card, marriage certificate, recent ultrasound report, hospital admission form, and discharge summary venum."
+            },
+            {
+              "speaker": "customer",
+              "text": "Hospital bill-um venuma? Appo enna format-la submit panrathu?"
+            },
+            {
+              "speaker": "agent",
+              "text": "Yes, original hospital bill with itemized charges, GST invoice, and doctor’s certificate cashless request-ukku attach pannunga."
+            },
+            {
+              "speaker": "customer",
+              "text": "Innum claim-ukku approval varala, yenna next steps?"
+            },
+            {
+              "speaker": "agent",
+              "text": "Claim form fill panni, documents scan panni, appoda portal la upload pannunga, apram approval varum, we will notify via SMS."
+            }
+          ]
+        }
+      ],
+      "messages": [
+        {
+          "msg_id": "C08-m1",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-02 09:30",
+          "text": "என் மகளின் பிறப்புக்கான கிளைம் எப்படிப் ப்ரோக்ரஸ் ஆகுது?"
+        },
+        {
+          "msg_id": "C08-m2",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-02 09:45",
+          "text": "Dear Kowsalya, we have received your claim CL-4796. Please share required documents."
+        },
+        {
+          "msg_id": "C08-m3",
+          "channel": "sms",
+          "direction": "in",
+          "date": "2026-11-03 08:10",
+          "text": "Sir, aadhar copy, pan copy, marriage cert, ultrasound report, hospital bill ellam venuma? pls confirm."
+        },
+        {
+          "msg_id": "C08-m4",
+          "channel": "sms",
+          "direction": "out",
+          "date": "2026-11-03 08:30",
+          "text": "Sure, you need aadhar, pan, marriage certificate, latest ultrasound, hospital admission and discharge bills, plus doctor’s note."
+        },
+        {
+          "msg_id": "C08-m5",
+          "channel": "whatsapp",
+          "direction": "in",
+          "date": "2026-11-05 14:20",
+          "text": "Innum documents submit panniten, aana approval varala, yenna panrathu? tnx."
+        },
+        {
+          "msg_id": "C08-m6",
+          "channel": "whatsapp",
+          "direction": "out",
+          "date": "2026-11-05 14:45",
+          "text": "Your documents are under review. Expect approval within 2 working days. Thank you."
+        }
+      ],
+      "scenario": "maternity claim query about which documents and hospital bills are needed"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+
+# API response caches (regenerated on demand; can be large)
+data/cache/
+data/audio/spike/
+
+# Kept in git on purpose so reviewers can run the demo without API credits:
+#   data/synthetic.json, data/calls_meta.json, data/thedu.db, data/audio/calls/
+
+# Local editor/agent config
+.claude/

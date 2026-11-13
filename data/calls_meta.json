@@ -1,0 +1,449 @@
+{
+  "C01-call1": {
+    "customer_id": "C01",
+    "voice": "Prakash",
+    "duration": 53.12,
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Nilgiri Health Insurance-ila irundhu vanakkam, naan Ravi. Ungal cashless pre-authorisation status pathi ketkalaama?",
+        "start": 0.0,
+        "end": 7.92
+      },
+      {
+        "speaker": "customer",
+        "text": "Sir, naan Kumbakonam Sankar Hospital-ladhu admit aayitten, aana approvel innum varala.",
+        "start": 8.42,
+        "end": 14.42
+      },
+      {
+        "speaker": "agent",
+        "text": "Appo, claim id CL-4537-kku request submit panirukken, aana hospital side la pending status irukku.",
+        "start": 14.92,
+        "end": 24.04
+      },
+      {
+        "speaker": "customer",
+        "text": "Aama, hospital staff kitta solli irukanga, cashless request pending nu. Inum enna panrathu?",
+        "start": 24.54,
+        "end": 31.34
+      },
+      {
+        "speaker": "agent",
+        "text": "Naan immediate supervisor kitta forward panren, approve aagum na, cashless facility activate aagum.",
+        "start": 31.84,
+        "end": 38.64
+      },
+      {
+        "speaker": "customer",
+        "text": "Ok, please do quickly, patient condition serious.",
+        "start": 39.14,
+        "end": 42.66
+      },
+      {
+        "speaker": "agent",
+        "text": "Sure, approve aagum within next 2 hours, please hospital la pending document kudukka.",
+        "start": 43.16,
+        "end": 48.92
+      },
+      {
+        "speaker": "customer",
+        "text": "Sari, naan doctor kitta inform panren. Thanks.",
+        "start": 49.42,
+        "end": 52.62
+      }
+    ]
+  },
+  "C02-call1": {
+    "customer_id": "C02",
+    "voice": "Lakshmi",
+    "duration": 48.46,
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Nilgiri Health Insurance-oda vanakkam, naan agent Ravi. Ungal claim CL-4574 pathi pesaporom.",
+        "start": 0.0,
+        "end": 10.88
+      },
+      {
+        "speaker": "customer",
+        "text": "Vanakkam, naan Meenakshi. Discharge summary illa, original bills kooda illa.",
+        "start": 11.38,
+        "end": 17.62
+      },
+      {
+        "speaker": "agent",
+        "text": "Sari, adhukku missing documents submit panna mudiyuma?",
+        "start": 18.12,
+        "end": 22.2
+      },
+      {
+        "speaker": "customer",
+        "text": "Aama, ana enna panna? Hospital kitta edhavadhu proof kudukalam?",
+        "start": 22.7,
+        "end": 27.1
+      },
+      {
+        "speaker": "agent",
+        "text": "Hospital-oda medical officer kitta contact panni, summary and bills issue solraanga. Aana, PDF format-la upload panna vendiyathu.",
+        "start": 27.6,
+        "end": 37.6
+      },
+      {
+        "speaker": "customer",
+        "text": "Ok, naan try panren. Inum time edukkum?",
+        "start": 38.1,
+        "end": 41.22
+      },
+      {
+        "speaker": "agent",
+        "text": "Usually 48 hours la process aagum, aana documents varala na claim stuck aagum.",
+        "start": 41.72,
+        "end": 47.96
+      }
+    ]
+  },
+  "C03-call1": {
+    "customer_id": "C03",
+    "voice": "Devansh",
+    "duration": 54.46,
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Nilgiri Health Insurance, Vanakkam Sir, naan Ravi, unga claim status solren.",
+        "start": 0.0,
+        "end": 5.52
+      },
+      {
+        "speaker": "customer",
+        "text": "Vanakkam, naan Senthil. En claim CL-4611 pathi solunga, room rent deduct aayirukku.",
+        "start": 6.02,
+        "end": 15.06
+      },
+      {
+        "speaker": "agent",
+        "text": "Sir, claim la room rent cap exceed aayathala partial reject aayirukku, deduction amount Rs. 4,500.",
+        "start": 15.56,
+        "end": 24.2
+      },
+      {
+        "speaker": "customer",
+        "text": "Aiyo! Ippadi deduct pannita, naan 10,000 room rent pay panniten, why only 5,500 approve panrathu?",
+        "start": 24.7,
+        "end": 32.62
+      },
+      {
+        "speaker": "agent",
+        "text": "Policy la room rent limit Rs. 5,000 per day irukku, adhukku mela amount cover aagala.",
+        "start": 33.12,
+        "end": 39.44
+      },
+      {
+        "speaker": "customer",
+        "text": "But hospital bill la 12,000 a irukku, adhula enna part deduct panrathu?",
+        "start": 39.94,
+        "end": 45.22
+      },
+      {
+        "speaker": "agent",
+        "text": "Adhula 5,000 per day limit apply aagum, remaining amount claim la varala, we will send detailed breakdown.",
+        "start": 45.72,
+        "end": 53.96
+      }
+    ]
+  },
+  "C03-call2": {
+    "customer_id": "C03",
+    "voice": "Devansh",
+    "duration": 27.0,
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Nilgiri Health Insurance, Vanakkam Sir, follow-up call panren.",
+        "start": 0.0,
+        "end": 4.24
+      },
+      {
+        "speaker": "customer",
+        "text": "Vanakkam, still angry ah, deduction amount clear illa.",
+        "start": 4.74,
+        "end": 9.06
+      },
+      {
+        "speaker": "agent",
+        "text": "Sir, deduction details email la send panren, adhula cap rules explain panirukken.",
+        "start": 9.56,
+        "end": 15.8
+      },
+      {
+        "speaker": "customer",
+        "text": "Email varala, please send quick ah.",
+        "start": 16.3,
+        "end": 18.14
+      },
+      {
+        "speaker": "agent",
+        "text": "Ok, I will resend right now, also call supervisor if you want.",
+        "start": 18.64,
+        "end": 22.96
+      },
+      {
+        "speaker": "customer",
+        "text": "Supervisor kitta pesanum, inum clarification venum.",
+        "start": 23.46,
+        "end": 26.5
+      }
+    ]
+  },
+  "C04-call1": {
+    "customer_id": "C04",
+    "voice": "Shivani",
+    "duration": 80.96,
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Nilgiri Health Insurance-oda vanakkam, naan Ramesh, neenga eppadi help panna mudiyum?",
+        "start": 0.0,
+        "end": 5.92
+      },
+      {
+        "speaker": "customer",
+        "text": "Vanakkam, naan Priya. En surgery cost increase aayiduchu, initial cashless approval la illa, adhukku extra amount request panna vendiyadhu.",
+        "start": 6.42,
+        "end": 16.18
+      },
+      {
+        "speaker": "agent",
+        "text": "Sari, claim id CL-4648 pathi details kudukala? Hospital name, updated bill amount, documents ready irukku?",
+        "start": 16.68,
+        "end": 26.28
+      },
+      {
+        "speaker": "customer",
+        "text": "Hospital Kumaraswamy Hospital, Kumbakonam. Updated bill 4.5 lakh, original 3.2 lakh. Documents PDF la ready, ana approval varala yet.",
+        "start": 26.78,
+        "end": 40.14
+      },
+      {
+        "speaker": "agent",
+        "text": "Naan check panren. Innum pending approval la irukku, adhukku additional documents venuma? Hospital letter, itemized bill, ana doctor note.",
+        "start": 40.64,
+        "end": 50.16
+      },
+      {
+        "speaker": "customer",
+        "text": "Letter um, itemized bill um send panren, doctor note kooda. Enna format la send panrathu? Email illa fax?",
+        "start": 50.66,
+        "end": 60.9
+      },
+      {
+        "speaker": "agent",
+        "text": "WhatsApp la PDF attach panni send panlaam, illa email to documents@nilgiri.com. Naan immediate forward panren supervisor-ku.",
+        "start": 61.4,
+        "end": 74.44
+      },
+      {
+        "speaker": "customer",
+        "text": "Ok, naan WhatsApp la attach panren. Please fast process pannunga, surgery date next week.",
+        "start": 74.94,
+        "end": 80.46
+      }
+    ]
+  },
+  "C05-call1": {
+    "customer_id": "C05",
+    "voice": "Avinash",
+    "duration": 60.06,
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Nilgiri Health Insurance-lekku vanakkam, naan Ramesh, claim specialist. Ungal claim CL-4685 pathi pesalam.",
+        "start": 0.0,
+        "end": 10.16
+      },
+      {
+        "speaker": "customer",
+        "text": "Vanakkam, naan Selvam. En claim reject aayiduchu, pre-existing disease waiting period nu solranga.",
+        "start": 10.66,
+        "end": 18.02
+      },
+      {
+        "speaker": "agent",
+        "text": "Sir, policy NHI-234555 la pre-existing condition waiting period 12 months irukku, adhukku mela claim approve aagala.",
+        "start": 18.52,
+        "end": 28.36
+      },
+      {
+        "speaker": "customer",
+        "text": "Aana naan 2025-12-la surgery panniten, adhula konjam problem irundhudhu, waiting period full aagala.",
+        "start": 28.86,
+        "end": 37.58
+      },
+      {
+        "speaker": "agent",
+        "text": "Appo, aana claim reject aana reason correct dha. Documents la doctor note la pre-existing disease mention illa.",
+        "start": 38.08,
+        "end": 45.84
+      },
+      {
+        "speaker": "customer",
+        "text": "Doctor note la mention panni irukken, aana claim system la reflect aagala, neenga check pannunga.",
+        "start": 46.34,
+        "end": 52.5
+      },
+      {
+        "speaker": "agent",
+        "text": "Naan supervisor kitta forward panren, verify pannitu, innum 2 business days la update panren.",
+        "start": 53.0,
+        "end": 59.56
+      }
+    ]
+  },
+  "C06-call1": {
+    "customer_id": "C06",
+    "voice": "Vasudha",
+    "duration": 51.66,
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Nilgiri Health Insurance-ala vanakkam, naan Ramesh, neenga eppadi irukeenga?",
+        "start": 0.0,
+        "end": 5.52
+      },
+      {
+        "speaker": "customer",
+        "text": "Vanakkam, naan Revathi, claim CL-4722-ukku amount varala yet, 10 days aachu.",
+        "start": 6.02,
+        "end": 15.38
+      },
+      {
+        "speaker": "agent",
+        "text": "Sorry for inconvenience, claim approve aachu, amount Rs. 45,000 bank account-ukku transfer seiyala.",
+        "start": 15.88,
+        "end": 23.32
+      },
+      {
+        "speaker": "customer",
+        "text": "Bank statement la illa, innum varala. Please check pannunga.",
+        "start": 23.82,
+        "end": 28.14
+      },
+      {
+        "speaker": "agent",
+        "text": "Naan check panren, documents ellam ok dha. Idhula processing time 5-7 working days, aana system glitch irukku.",
+        "start": 28.64,
+        "end": 36.8
+      },
+      {
+        "speaker": "customer",
+        "text": "Aana 10 days aachu, urgent a irukku, hospital bill settle panna mudiyala.",
+        "start": 37.3,
+        "end": 43.06
+      },
+      {
+        "speaker": "agent",
+        "text": "Naan supervisor-ukku forward panren, 24 hours la update kudukkum. Ungal bank details confirm panalama?",
+        "start": 43.56,
+        "end": 51.16
+      }
+    ]
+  },
+  "C07-call1": {
+    "customer_id": "C07",
+    "voice": "Yashraj",
+    "duration": 52.06,
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Nilgiri Health Insurance-le welcome, naan agent Ravi. Ungal policy renewal grace period pathi enna doubt?",
+        "start": 0.0,
+        "end": 6.88
+      },
+      {
+        "speaker": "customer",
+        "text": "Sir, ennoda policy NHI-236377 renewal grace period la confusion irukku, claim cover aaguma nu ninaikren.",
+        "start": 7.38,
+        "end": 16.18
+      },
+      {
+        "speaker": "agent",
+        "text": "Grace period la 15 days extra irukku, aana claim submit pannina date verify panrom.",
+        "start": 16.68,
+        "end": 22.6
+      },
+      {
+        "speaker": "customer",
+        "text": "Aana claim date CL-4759-oda hospital Sankar Hospital, Kumbakonam, 2026-10-28. Ippo cover aaguma?",
+        "start": 23.1,
+        "end": 35.18
+      },
+      {
+        "speaker": "agent",
+        "text": "Yes, grace period la irundhaalum claim cover aagum, but documents full ah submit panunga.",
+        "start": 35.68,
+        "end": 42.0
+      },
+      {
+        "speaker": "customer",
+        "text": "Documents already upload panniten, aana approval varala yet.",
+        "start": 42.5,
+        "end": 46.34
+      },
+      {
+        "speaker": "agent",
+        "text": "Ok, we will check and update you within 2 working days. Anything else?",
+        "start": 46.84,
+        "end": 51.56
+      }
+    ]
+  },
+  "C08-call1": {
+    "customer_id": "C08",
+    "voice": "Tarika",
+    "duration": 53.18,
+    "turns": [
+      {
+        "speaker": "agent",
+        "text": "Nilgiri Health Insurance-oda vanakkam, naan agent Priya, eppadi help pannalam?",
+        "start": 0.0,
+        "end": 5.36
+      },
+      {
+        "speaker": "customer",
+        "text": "Vanakkam, naan Kowsalya, maternity claim-ukku documents enna venum nu kekkaren.",
+        "start": 5.86,
+        "end": 11.94
+      },
+      {
+        "speaker": "agent",
+        "text": "Maternity claim-ku, aadhar card copy, pan card, marriage certificate, recent ultrasound report, hospital admission form, and discharge summary venum.",
+        "start": 12.44,
+        "end": 23.24
+      },
+      {
+        "speaker": "customer",
+        "text": "Hospital bill-um venuma? Appo enna format-la submit panrathu?",
+        "start": 23.74,
+        "end": 28.22
+      },
+      {
+        "speaker": "agent",
+        "text": "Yes, original hospital bill with itemized charges, GST invoice, and doctor’s certificate cashless request-ukku attach pannunga.",
+        "start": 28.72,
+        "end": 38.16
+      },
+      {
+        "speaker": "customer",
+        "text": "Innum claim-ukku approval varala, yenna next steps?",
+        "start": 38.66,
+        "end": 42.1
+      },
+      {
+        "speaker": "agent",
+        "text": "Claim form fill panni, documents scan panni, appoda portal la upload pannunga, apram approval varum, we will notify via SMS.",
+        "start": 42.6,
+        "end": 52.68
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{"customer_id": "C01", "query": "inum cashless request", "style": "tanglish", "gold": ["C01-m1"]}
+{"customer_id": "C01", "query": "varla approval", "style": "tanglish", "gold": ["C01-m3"]}
+{"customer_id": "C01", "query": "கேஷ்லெஸ் வசதி", "style": "tamil", "gold": ["C01-call1-L04"]}
+{"customer_id": "C01", "query": "approval still pending patient worsening", "style": "english", "gold": ["C01-m5"]}
+{"customer_id": "C01", "query": "hospital pending approval status", "style": "mixed", "gold": ["C01-call1-L02"]}
+{"customer_id": "C02", "query": "discharge summary varla?", "style": "tanglish", "gold": ["C02-m1", "C02-call1-L02", "C02-m3"]}
+{"customer_id": "C02", "query": "hospital kitt proof kudukka?", "style": "tanglish", "gold": ["C02-call1-L04", "C02-call1-L05"]}
+{"customer_id": "C02", "query": "மூல பில்லுகள் எங்கு?", "style": "tamil", "gold": ["C02-m1", "C02-call1-L02"]}
+{"customer_id": "C02", "query": "How to submit missing hospital documents?", "style": "english", "gold": ["C02-m4", "C02-m5", "C02-m6", "C02-call1-L05"]}
+{"customer_id": "C02", "query": "claim review epadi date?", "style": "mixed", "gold": ["C02-m8"]}
+{"customer_id": "C03", "query": "room rent kap", "style": "tanglish", "gold": ["C03-m3"]}
+{"customer_id": "C03", "query": "inna varla", "style": "tanglish", "gold": ["C03-m2"]}
+{"customer_id": "C03", "query": "டிடக்ஷன் சரியில்லை", "style": "tamil", "gold": ["C03-m6"]}
+{"customer_id": "C03", "query": "partial room rent approved", "style": "english", "gold": ["C03-call1-L03"]}
+{"customer_id": "C03", "query": "hospital bill cap enakku missing", "style": "mixed", "gold": ["C03-m4"]}
+{"customer_id": "C04", "query": "updated bill 4.5L send pannren", "style": "tanglish", "gold": ["C04-m3"]}
+{"customer_id": "C04", "query": "extra amount request pannunga", "style": "tanglish", "gold": ["C04-call1-L01"]}
+{"customer_id": "C04", "query": "குமாரசாமி Hospital", "style": "tamil", "gold": ["C04-call1-L03"]}
+{"customer_id": "C04", "query": "need quick processing for surgery", "style": "english", "gold": ["C04-call1-L10"]}
+{"customer_id": "C04", "query": "pending approval documents email", "style": "mixed", "gold": ["C04-call1-L06", "C04-call1-L09"]}
+{"customer_id": "C05", "query": "waiting period full aglaa", "style": "tanglish", "gold": ["C05-m3", "C05-call1-L03"]}
+{"customer_id": "C05", "query": "doctor note-ல் mention panninen", "style": "tanglish", "gold": ["C05-call1-L04", "C05-call1-L05"]}
+{"customer_id": "C05", "query": "முன்-நோய் காத்திருப்பு காலம்", "style": "tamil", "gold": ["C05-m1"]}
+{"customer_id": "C05", "query": "medical note attached no approval", "style": "english", "gold": ["C05-m5", "C05-call1-L05"]}
+{"customer_id": "C05", "query": "pre-existing disease waiting period explain", "style": "mixed", "gold": ["C05-m1", "C05-m2", "C05-call1-L01"]}
+{"customer_id": "C06", "query": "inum varla claim", "style": "tanglish", "gold": ["C06-m1", "C06-m5"]}
+{"customer_id": "C06", "query": "bank details confirm pannal", "style": "tanglish", "gold": ["C06-call1-L06"]}
+{"customer_id": "C06", "query": "இன்னும் வரவில்லை", "style": "tamil", "gold": ["C06-m3"]}
+{"customer_id": "C06", "query": "When will the payment be made?", "style": "english", "gold": ["C06-m8"]}
+{"customer_id": "C06", "query": "bank statement screenshot send pannunga", "style": "mixed", "gold": ["C06-m6"]}
+{"customer_id": "C07", "query": "claim status seekiram", "style": "tanglish", "gold": ["C07-m5"]}
+{"customer_id": "C07", "query": "documents paniten", "style": "tanglish", "gold": ["C07-m3"]}
+{"customer_id": "C07", "query": "பாலிசி எண்", "style": "tamil", "gold": ["C07-call1-L01"]}
+{"customer_id": "C07", "query": "claim covered during grace period", "style": "english", "gold": ["C07-call1-L04"]}
+{"customer_id": "C07", "query": "renewal grace period extend pannunga", "style": "mixed", "gold": ["C07-m2"]}
+{"customer_id": "C08", "query": "pannunga cashless request?", "style": "tanglish", "gold": ["C08-call1-L04"]}
+{"customer_id": "C08", "query": "inum approval varla?", "style": "tanglish", "gold": ["C08-call1-L05", "C08-m5"]}
+{"customer_id": "C08", "query": "திருமண சான்று வேண்டுமா?", "style": "tamil", "gold": ["C08-m3", "C08-m4", "C08-call1-L02"]}
+{"customer_id": "C08", "query": "Submit hospital bill in Apollo format?", "style": "english", "gold": ["C08-call1-L03"]}
+{"customer_id": "C08", "query": "portal-ல் upload pannunga?", "style": "mixed", "gold": ["C08-call1-L06"]}
