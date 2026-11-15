@@ -1,6 +1,8 @@
 # Thedu (தேடு): one search box for calls, SMS and WhatsApp in Tanglish
 
 > *Thedu* means "search" in Tamil.
+>
+> **One-page solution pitch: [PITCH.md](PITCH.md)**
 
 At a health-insurance claims desk in Tamil Nadu, customers **speak Tamil on calls** but **type Tamil in English letters** in SMS and WhatsApp, with no standard spelling. *inum*, *innum* and *இன்னும்* all mean "still", yet a CRM treats them as three unrelated words. Supervisors can't search calls and messages together, and those who don't read Tamil script can't review calls at all.
 
