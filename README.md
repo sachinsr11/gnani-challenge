@@ -4,6 +4,8 @@
 >
 > **One-page solution pitch: [PITCH.md](PITCH.md)**
 
+**Launch film:** [Thedu on X](https://x.com/Sachin1614728/status/2121898750541234367) — the ~86-second launch film, narrated by Gnani (Timbre v3.0) with a real call line and a Tamil case summary.
+
 At a health-insurance claims desk in Tamil Nadu, customers **speak Tamil on calls** but **type Tamil in English letters** in SMS and WhatsApp, with no standard spelling. *inum*, *innum* and *இன்னும்* all mean "still", yet a CRM treats them as three unrelated words. Supervisors can't search calls and messages together, and those who don't read Tamil script can't review calls at all.
 
 **Thedu fixes that:**
